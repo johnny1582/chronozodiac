@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>ChronoZodiac</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>ChronoZodiac</h1>
+
+    <p class="subtitle">
+        Advanced Age & Zodiac Calculator
+    </p>
+
+    <form method="POST">
+
+        <input type="date"
+        name="birthdate"
+        required>
+
+        <button type="submit">
+            Calculate
+        </button>
+
+    </form>
+
+    {% if result %}
+
+    <div class="results">
+
+        <h2>Your Age</h2>
+
+        <p>{{ result.years }} Years</p>
+        <p>{{ result.months }} Months</p>
+        <p>{{ result.weeks }} Weeks</p>
+        <p>{{ result.days }} Days</p>
+        <p>{{ result.hours }} Hours</p>
+        <p>{{ result.minutes }} Minutes</p>
+        <p>{{ result.seconds }} Seconds</p>
+
+        <h2>Next Birthday</h2>
+
+        <p>{{ result.next_birthday }}</p>
+
+        <h2>Days Remaining</h2>
+
+        <p>{{ result.days_remaining }} Days Left</p>
+
+        <h2>Zodiac Sign</h2>
+
+        <p>{{ result.zodiac }}</p>
+
+        <h2>Traits</h2>
+
+        <p>{{ result.traits }}</p>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>
