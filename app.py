@@ -58,7 +58,7 @@ def get_zodiac(day, month):
     else:
         return "Pisces"
 
-@app.route('/', methods=['GET', 'POST'])
+@app.route('/', methods=['POST'])
 def home():
 
     result = None
